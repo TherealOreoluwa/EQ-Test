@@ -43,7 +43,9 @@ var EQEngine = (function () {
     answers.forEach(function (ans) {
       var q = questions[ans.questionIndex];
       if (!q) return;
-      catScores[q.category].total += ans.value;
+      // Reverse-scored items: agreement indicates lower EQ, so flip 1↔5, 2↔4.
+      var value = q.reverse ? 6 - ans.value : ans.value;
+      catScores[q.category].total += value;
       catScores[q.category].count += 1;
       catScores[q.category].max += 5;
     });
