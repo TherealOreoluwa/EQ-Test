@@ -4,6 +4,9 @@
  * Each question belongs to a category and has 5 Likert-scale options.
  * Scores: 1 (low EQ indicator) → 5 (high EQ indicator).
  *
+ * Questions marked `reverse: true` are negatively worded — agreement
+ * indicates lower EQ — so the engine flips their score (1↔5, 2↔4).
+ *
  * Categories:
  *   1. Self-Awareness
  *   2. Self-Regulation
@@ -63,7 +66,7 @@ var EQ_OPTIONS = [
 var EQ_QUESTIONS = [
   // ── Self-Awareness (7 questions) ──
   { text: 'I notice even the smallest inconsistencies and errors in my work.', category: 'self-awareness' },
-  { text: 'I can become critical of myself or others when mistakes are made.', category: 'self-awareness' },
+  { text: 'I can become critical of myself or others when mistakes are made.', category: 'self-awareness', reverse: true },
   { text: 'When given feedback, I focus on the details to understand how to improve.', category: 'self-awareness' },
   { text: 'My creativity is often sparked by my emotional experiences.', category: 'self-awareness' },
   { text: 'I need to express my individuality in my work or artistic endeavors.', category: 'self-awareness' },
@@ -77,11 +80,11 @@ var EQ_QUESTIONS = [
   { text: 'I adapt my approach if it means accomplishing a goal more effectively.', category: 'self-regulation' },
   { text: 'I embrace change and adapt easily to new situations.', category: 'self-regulation' },
   { text: 'Routine tasks are an opportunity for me to find creative ways to engage.', category: 'self-regulation' },
-  { text: 'Planning too far ahead feels restrictive to me; I prefer spontaneity.', category: 'self-regulation' },
-  { text: 'I prefer to keep my options open rather than commit to one course of action.', category: 'self-regulation' },
-  { text: 'Avoiding tension and conflict is often more comfortable for me than addressing problems.', category: 'self-regulation' },
-  { text: 'I find it challenging to make decisions when there is a potential for conflict.', category: 'self-regulation' },
-  { text: 'I sometimes downplay my own needs to keep peace in my relationships.', category: 'self-regulation' },
+  { text: 'Planning too far ahead feels restrictive to me; I prefer spontaneity.', category: 'self-regulation', reverse: true },
+  { text: 'I prefer to keep my options open rather than commit to one course of action.', category: 'self-regulation', reverse: true },
+  { text: 'Avoiding tension and conflict is often more comfortable for me than addressing problems.', category: 'self-regulation', reverse: true },
+  { text: 'I find it challenging to make decisions when there is a potential for conflict.', category: 'self-regulation', reverse: true },
+  { text: 'I sometimes downplay my own needs to keep peace in my relationships.', category: 'self-regulation', reverse: true },
 
   // ── Motivation (15 questions) ──
   { text: 'Improving and refining systems or processes is a priority for me.', category: 'motivation' },
@@ -98,7 +101,7 @@ var EQ_QUESTIONS = [
   { text: 'I often seek out new and exciting experiences to keep life interesting.', category: 'motivation' },
   { text: 'I quickly become bored with the status quo and look for ways to innovate.', category: 'motivation' },
   { text: 'I am optimistic and can usually find the silver lining in difficult situations.', category: 'motivation' },
-  { text: 'New ideas and projects excite me more than the implementation or follow-through.', category: 'motivation' },
+  { text: 'New ideas and projects excite me more than the implementation or follow-through.', category: 'motivation', reverse: true },
 
   // ── Empathy (10 questions) ──
   { text: 'I naturally sense when someone needs emotional support.', category: 'empathy' },
