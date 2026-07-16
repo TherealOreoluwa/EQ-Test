@@ -5,7 +5,7 @@ A web-based Emotional Intelligence assessment interface that generates instant t
 ## Features
 
 - **Welcome Screen** - Assessment overview with privacy info
-- **20-Question Test** - Likert-scale responses across 5 EQ categories
+- **60-Question Test** - Likert-scale responses across 5 EQ categories
 - **Instant Results** - Animated score circle, per-category breakdowns, personalized insights
 - **Responsive Design** - Works on desktop and mobile
 
@@ -22,7 +22,7 @@ A web-based Emotional Intelligence assessment interface that generates instant t
 ## How It Works
 
 1. Click **Begin Assessment** on the welcome screen
-2. Answer 20 questions using a 5-point Likert scale (Strongly Disagree to Strongly Agree)
+2. Answer 60 questions using a 5-point Likert scale (Strongly Disagree to Strongly Agree)
 3. View your instant results with:
    - Overall EQ score (0-100)
    - Per-category percentage breakdowns
