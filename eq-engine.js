@@ -1,30 +1,24 @@
 /**
- * EQ Engine – scoring and result generation.
+ * EQ Engine – scoring and result generation (35-item, style-based model).
  *
- * Takes the raw answers array and produces:
- *   - Per-category scores (percentage 0–100)
- *   - Overall EQ score (weighted average)
- *   - Score label and description
- *   - Personalized insights (strengths + growth areas)
+ * Scoring follows the questionnaire's scoring key:
+ *   - Add up the points (1–5) for each of the 7 style groups.
+ *   - The DOMINANT style is the group scored highest.
+ *   - A close second suggests a BLEND of two styles.
+ *   - There is no reverse-scoring.
+ *
+ * Note on group sizes: the groups have different numbers of questions
+ * (from 3 to 7), so comparing raw totals would favor larger groups.
+ * To rank styles fairly, each group is scored by its percentage of its
+ * own maximum (total / max). Raw totals are still reported for reference.
  */
 
 var EQEngine = (function () {
   'use strict';
 
-  var LABELS = [
-    { min: 0,  max: 25,  label: 'Developing',    desc: 'Your emotional intelligence is at an early stage. With intentional practice, you can make significant progress in understanding and managing emotions.' },
-    { min: 26, max: 50,  label: 'Emerging',       desc: 'You have a foundational awareness of emotions. Focusing on self-reflection and active listening will help you grow further.' },
-    { min: 51, max: 70,  label: 'Competent',      desc: 'You demonstrate solid emotional intelligence. You handle most emotional situations well and can build on this strong foundation.' },
-    { min: 71, max: 85,  label: 'Proficient',     desc: 'You show strong emotional intelligence across multiple areas. You navigate complex emotional situations with skill and sensitivity.' },
-    { min: 86, max: 100, label: 'Exceptional',    desc: 'Your emotional intelligence is outstanding. You excel at understanding, managing, and leveraging emotions in yourself and others.' },
-  ];
-
-  function getLabel(score) {
-    for (var i = 0; i < LABELS.length; i++) {
-      if (score >= LABELS[i].min && score <= LABELS[i].max) return LABELS[i];
-    }
-    return LABELS[LABELS.length - 1];
-  }
+  // A second style counts as a "blend" when its score is within this
+  // fraction of the dominant style's score.
+  var BLEND_THRESHOLD = 0.9;
 
   /**
    * Calculate results from answers.
@@ -34,72 +28,102 @@ var EQEngine = (function () {
    * @returns {Object} Results object.
    */
   function calculateResults(answers, questions, categories) {
-    // Group scores by category
-    var catScores = {};
+    // Sum points per group.
+    var scores = {};
     categories.forEach(function (cat) {
-      catScores[cat.id] = { total: 0, count: 0, max: 0 };
+      scores[cat.id] = { total: 0, count: 0, max: 0 };
+    });
+
+    // Count the number of questions per group so max is correct even if
+    // some questions were left unanswered.
+    questions.forEach(function (q) {
+      if (scores[q.category]) scores[q.category].max += 5;
     });
 
     answers.forEach(function (ans) {
       var q = questions[ans.questionIndex];
-      if (!q) return;
-      // Reverse-scored items: agreement indicates lower EQ, so flip 1↔5, 2↔4.
-      var value = q.reverse ? 6 - ans.value : ans.value;
-      catScores[q.category].total += value;
-      catScores[q.category].count += 1;
-      catScores[q.category].max += 5;
+      if (!q || !scores[q.category]) return;
+      scores[q.category].total += ans.value;
+      scores[q.category].count += 1;
     });
 
-    // Per-category percentage
-    var categoryResults = categories.map(function (cat) {
-      var s = catScores[cat.id];
+    var groups = categories.map(function (cat) {
+      var s = scores[cat.id];
       var pct = s.max > 0 ? Math.round((s.total / s.max) * 100) : 0;
       return {
         id: cat.id,
+        letter: cat.letter,
         name: cat.name,
         color: cat.color,
         icon: cat.icon,
         description: cat.description,
-        score: pct,
-        label: getLabel(pct),
+        total: s.total,
+        max: s.max,
+        pct: pct,
       };
     });
 
-    // Overall score = average of category percentages
-    var sum = 0;
-    categoryResults.forEach(function (c) { sum += c.score; });
-    var overall = Math.round(sum / categoryResults.length);
-    var overallLabel = getLabel(overall);
-
-    // Insights: top 2 strengths + top 2 growth areas
-    var sorted = categoryResults.slice().sort(function (a, b) { return b.score - a.score; });
-    var strengths = sorted.slice(0, 2);
-    var growth = sorted.slice(-2).reverse();
-
-    var insights = [];
-    strengths.forEach(function (s) {
-      insights.push({
-        type: 'strength',
-        icon: '💪',
-        title: s.name + ' is a strength',
-        text: 'You scored ' + s.score + '% in ' + s.name + '. ' + s.description,
-      });
+    // Rank by percentage of each group's own max, so groups of different
+    // sizes are compared fairly. Ties broken by raw total.
+    var ranked = groups.slice().sort(function (a, b) {
+      if (b.pct !== a.pct) return b.pct - a.pct;
+      return b.total - a.total;
     });
-    growth.forEach(function (g) {
-      insights.push({
-        type: 'growth',
-        icon: '🌱',
-        title: g.name + ' has room for growth',
-        text: 'You scored ' + g.score + '% in ' + g.name + '. ' + g.description,
-      });
+
+    var topPct = ranked.length ? ranked[0].pct : 0;
+
+    // Bar fill shows each group's percentage of its own maximum.
+    ranked.forEach(function (g, i) {
+      g.rank = i + 1;
+      g.barPct = g.pct;
     });
+
+    var dominant = ranked[0] || null;
+    var second = ranked[1] || null;
+    var blend = null;
+    if (dominant && second && topPct > 0 &&
+        second.pct / topPct >= BLEND_THRESHOLD) {
+      blend = second;
+    }
+
+    var insights = buildInsights(dominant, blend, ranked);
 
     return {
-      overall: overall,
-      overallLabel: overallLabel,
-      categories: categoryResults,
+      groups: ranked,
+      dominant: dominant,
+      blend: blend,
       insights: insights,
     };
+  }
+
+  function buildInsights(dominant, blend, ranked) {
+    var insights = [];
+    if (!dominant) return insights;
+
+    insights.push({
+      icon: dominant.icon,
+      title: 'Your dominant style: ' + dominant.name,
+      text: dominant.description,
+    });
+
+    if (blend) {
+      insights.push({
+        icon: blend.icon,
+        title: 'A strong blend of ' + blend.name,
+        text: 'Your ' + blend.name + ' total is close behind, so your profile blends two styles. ' + blend.description,
+      });
+    }
+
+    var lowest = ranked[ranked.length - 1];
+    if (lowest && lowest.id !== dominant.id) {
+      insights.push({
+        icon: '🌱',
+        title: lowest.name + ' is your quietest style',
+        text: 'This style scored lowest for you. It may be an area you rely on less — or an opportunity to develop.',
+      });
+    }
+
+    return insights;
   }
 
   return { calculateResults: calculateResults };

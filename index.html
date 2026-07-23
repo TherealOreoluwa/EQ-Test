@@ -30,13 +30,13 @@
         </svg>
       </div>
       <h1 class="welcome-title">Emotional Intelligence<br/><span>Assessment</span></h1>
-      <p class="welcome-subtitle">Discover your emotional strengths and areas for growth through this comprehensive EQ evaluation.</p>
+      <p class="welcome-subtitle">Discover your dominant emotional style — how you naturally relate, lead, and connect — with this 35-question assessment.</p>
       <div class="welcome-features">
         <div class="feature">
           <div class="feature-icon">⏱</div>
           <div class="feature-text">
             <strong>Quick &amp; Insightful</strong>
-            <span>Takes about 10-15 minutes</span>
+            <span>35 questions, about 7 minutes</span>
           </div>
         </div>
         <div class="feature">
@@ -64,8 +64,8 @@
     <div class="test-container">
       <header class="test-header">
         <div class="progress-info">
-          <span id="questionCounter">Question 1 of 60</span>
-          <span id="categoryLabel" class="category-badge">Self-Awareness</span>
+          <span id="questionCounter">Question 1 of 35</span>
+          <span id="categoryLabel" class="category-badge">Precision &amp; Improvement</span>
         </div>
         <div class="progress-bar">
           <div id="progressFill" class="progress-fill" style="width: 0%"></div>
@@ -90,37 +90,23 @@
   <section id="results" class="screen">
     <div class="results-container">
       <div class="results-header">
-        <h1>Your EQ Results</h1>
-        <p class="results-subtitle">Here's a detailed breakdown of your emotional intelligence profile</p>
+        <h1>Your Emotional Style Profile</h1>
+        <p class="results-subtitle">Your dominant style, based on how you answered.</p>
       </div>
 
-      <div class="overall-score-card">
-        <div class="score-circle-wrapper">
-          <svg class="score-circle" viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="88" stroke="#e8e8ef" stroke-width="10" fill="none"/>
-            <circle id="scoreArc" cx="100" cy="100" r="88" stroke="url(#scoreGrad)" stroke-width="10" fill="none"
-                    stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"
-                    transform="rotate(-90 100 100)"/>
-            <defs>
-              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#6C63FF"/>
-                <stop offset="100%" stop-color="#FF6584"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <div class="score-number">
-            <span id="overallScore">0</span>
-            <small>/ 100</small>
-          </div>
-        </div>
-        <div class="score-meta">
-          <h2 id="scoreLabel">Calculating...</h2>
-          <p id="scoreDescription">Your overall emotional intelligence score.</p>
+      <div class="dominant-style-card">
+        <div class="dominant-icon" id="dominantIcon">🎯</div>
+        <div class="dominant-meta">
+          <span class="dominant-eyebrow">Your Dominant Style</span>
+          <h2 id="dominantName">Calculating...</h2>
+          <p id="dominantDescription"></p>
+          <p id="blendNote" class="blend-note"></p>
         </div>
       </div>
 
+      <h3 class="breakdown-title">Your style breakdown</h3>
       <div class="category-results" id="categoryResults">
-        <!-- Category cards rendered by JS -->
+        <!-- Style cards rendered by JS -->
       </div>
 
       <div class="results-insights" id="insightsArea">

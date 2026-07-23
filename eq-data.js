@@ -1,57 +1,82 @@
 /**
- * EQ Test – Question Data
+ * EQ Test – Question Data (35-item version)
  *
- * Each question belongs to a category and has 5 Likert-scale options.
- * Scores: 1 (low EQ indicator) → 5 (high EQ indicator).
+ * Each question belongs to one of 7 "style" groups and is answered on a
+ * 5-point Likert scale (1 = Strongly Disagree → 5 = Strongly Agree).
  *
- * Questions marked `reverse: true` are negatively worded — agreement
- * indicates lower EQ — so the engine flips their score (1↔5, 2↔4).
+ * Scoring (per the questionnaire's scoring key):
+ *   Add up the points for each group. The group with the highest total is
+ *   the person's DOMINANT style. A close second total suggests a BLEND of
+ *   two styles. There is no reverse-scoring.
  *
- * Categories:
- *   1. Self-Awareness
- *   2. Self-Regulation
- *   3. Motivation
- *   4. Empathy
- *   5. Social Skills
+ * Style groups:
+ *   A. Precision & Improvement      (Q1–5)
+ *   B. Support & Care               (Q6–10)
+ *   C. Achievement & Recognition    (Q11–15)
+ *   D. Creativity & Individuality   (Q16–20)
+ *   E. Optimism & Freedom           (Q21–23)
+ *   F. Assertiveness & Leadership   (Q24–28)
+ *   G. Harmony & Peacekeeping       (Q29–35)
  *
- * 60 questions total, distributed across the 5 categories.
+ * 35 questions total.
  */
 
 var EQ_CATEGORIES = [
   {
-    id: 'self-awareness',
-    name: 'Self-Awareness',
+    id: 'precision',
+    letter: 'A',
+    name: 'Precision & Improvement',
     color: '#6C63FF',
-    icon: '🪞',
-    description: 'The ability to recognize and understand your own emotions, strengths, weaknesses, and their effect on others.',
+    icon: '🎯',
+    description: 'You have a sharp eye for detail and a drive to refine and improve. You value accuracy, high standards, and making things run better.',
   },
   {
-    id: 'self-regulation',
-    name: 'Self-Regulation',
+    id: 'support',
+    letter: 'B',
+    name: 'Support & Care',
     color: '#FF6584',
-    icon: '🧘',
-    description: 'The ability to manage disruptive emotions and impulses and adapt to changing circumstances.',
-  },
-  {
-    id: 'motivation',
-    name: 'Motivation',
-    color: '#4ADE80',
-    icon: '🔥',
-    description: 'A passion to work for reasons beyond money or status, with energy and persistence toward goals.',
-  },
-  {
-    id: 'empathy',
-    name: 'Empathy',
-    color: '#FBBF24',
     icon: '💛',
-    description: 'The ability to understand the emotional makeup of other people and treat them according to their reactions.',
+    description: 'You are caring and attuned to others. You find real meaning in helping people and making those around you feel valued.',
   },
   {
-    id: 'social-skills',
-    name: 'Social Skills',
+    id: 'achievement',
+    letter: 'C',
+    name: 'Achievement & Recognition',
+    color: '#4ADE80',
+    icon: '🏆',
+    description: 'You are driven and goal-oriented. Recognition and accomplishment motivate you, and you measure success by what you achieve.',
+  },
+  {
+    id: 'creativity',
+    letter: 'D',
+    name: 'Creativity & Individuality',
+    color: '#FBBF24',
+    icon: '🎨',
+    description: 'You are creative and individualistic. You value self-expression, originality, and work that reflects who you really are.',
+  },
+  {
+    id: 'optimism',
+    letter: 'E',
+    name: 'Optimism & Freedom',
     color: '#38BDF8',
-    icon: '🤝',
-    description: 'Proficiency in managing relationships, building networks, and finding common ground.',
+    icon: '☀️',
+    description: 'You are optimistic and freedom-loving. You stay positive under pressure, seek new experiences, and thrive with autonomy.',
+  },
+  {
+    id: 'assertiveness',
+    letter: 'F',
+    name: 'Assertiveness & Leadership',
+    color: '#F472B6',
+    icon: '⚡',
+    description: 'You are assertive and confident. You take charge naturally, speak your mind, and are comfortable leading and using influence.',
+  },
+  {
+    id: 'harmony',
+    letter: 'G',
+    name: 'Harmony & Peacekeeping',
+    color: '#A78BFA',
+    icon: '🕊️',
+    description: 'You are a peacemaker who values harmony. You see multiple perspectives, mediate conflict, and prioritize relationships.',
   },
 ];
 
@@ -64,78 +89,56 @@ var EQ_OPTIONS = [
 ];
 
 var EQ_QUESTIONS = [
-  // ── Self-Awareness (7 questions) ──
-  { text: 'I notice even the smallest inconsistencies and errors in my work.', category: 'self-awareness' },
-  { text: 'I can become critical of myself or others when mistakes are made.', category: 'self-awareness', reverse: true },
-  { text: 'When given feedback, I focus on the details to understand how to improve.', category: 'self-awareness' },
-  { text: 'My creativity is often sparked by my emotional experiences.', category: 'self-awareness' },
-  { text: 'I need to express my individuality in my work or artistic endeavors.', category: 'self-awareness' },
-  { text: 'I thrive in environments that allow me freedom and the ability to choose.', category: 'self-awareness' },
-  { text: 'I am self-reliant and prefer to depend on my own abilities.', category: 'self-awareness' },
+  // ── A. Precision & Improvement (Q1–5) ──
+  { text: 'I tend to catch small mistakes that other people miss.', category: 'precision' },
+  { text: 'I like to double-check my work before I call it done.', category: 'precision' },
+  { text: "I'm always looking for ways to make things run better.", category: 'precision' },
+  { text: 'Getting the details right matters a lot to me.', category: 'precision' },
+  { text: 'People often come to me when something needs fixing.', category: 'precision' },
 
-  // ── Self-Regulation (11 questions) ──
-  { text: 'I frequently check my work to ensure it meets the required standards.', category: 'self-regulation' },
-  { text: 'Ensuring that every detail is correct before completing a task is important to me.', category: 'self-regulation' },
-  { text: 'I am adaptable and excel in a variety of tasks and roles.', category: 'self-regulation' },
-  { text: 'I adapt my approach if it means accomplishing a goal more effectively.', category: 'self-regulation' },
-  { text: 'I embrace change and adapt easily to new situations.', category: 'self-regulation' },
-  { text: 'Routine tasks are an opportunity for me to find creative ways to engage.', category: 'self-regulation' },
-  { text: 'Planning too far ahead feels restrictive to me; I prefer spontaneity.', category: 'self-regulation', reverse: true },
-  { text: 'I prefer to keep my options open rather than commit to one course of action.', category: 'self-regulation', reverse: true },
-  { text: 'Avoiding tension and conflict is often more comfortable for me than addressing problems.', category: 'self-regulation', reverse: true },
-  { text: 'I find it challenging to make decisions when there is a potential for conflict.', category: 'self-regulation', reverse: true },
-  { text: 'I sometimes downplay my own needs to keep peace in my relationships.', category: 'self-regulation', reverse: true },
+  // ── B. Support & Care (Q6–10) ──
+  { text: "I can usually tell when someone's going through something, even if they don't say it.", category: 'support' },
+  { text: 'I like helping people out without expecting anything back.', category: 'support' },
+  { text: 'Making the people around me feel cared for matters a lot to me.', category: 'support' },
+  { text: "I often put other people's needs ahead of my own.", category: 'support' },
+  { text: 'Helping someone out gives me a real sense of purpose.', category: 'support' },
 
-  // ── Motivation (15 questions) ──
-  { text: 'Improving and refining systems or processes is a priority for me.', category: 'motivation' },
-  { text: 'I often find ways to improve methods that are already considered efficient.', category: 'motivation' },
-  { text: 'I feel a strong sense of responsibility to correct inaccuracies for the benefit of others.', category: 'motivation' },
-  { text: 'Being appreciated for my contributions is important to me.', category: 'motivation' },
-  { text: 'Setting and achieving goals is a fundamental part of how I define success.', category: 'motivation' },
-  { text: 'I am driven by my ambition and the desire to be successful.', category: 'motivation' },
-  { text: 'I enjoy being recognized for my accomplishments.', category: 'motivation' },
-  { text: 'I constantly look for ways to improve my efficiency and productivity.', category: 'motivation' },
-  { text: 'Being seen as successful by my peers is an important motivator for me.', category: 'motivation' },
-  { text: 'I actively create and pursue new goals once current ones are achieved.', category: 'motivation' },
-  { text: 'I feel most alive when I am creating something new and original.', category: 'motivation' },
-  { text: 'I often seek out new and exciting experiences to keep life interesting.', category: 'motivation' },
-  { text: 'I quickly become bored with the status quo and look for ways to innovate.', category: 'motivation' },
-  { text: 'I am optimistic and can usually find the silver lining in difficult situations.', category: 'motivation' },
-  { text: 'New ideas and projects excite me more than the implementation or follow-through.', category: 'motivation', reverse: true },
+  // ── C. Achievement & Recognition (Q11–15) ──
+  { text: 'I like it when my efforts get noticed and appreciated.', category: 'achievement' },
+  { text: 'Hitting my goals is a big part of how I measure success.', category: 'achievement' },
+  { text: "I'm pretty driven — success matters to me.", category: 'achievement' },
+  { text: "I enjoy getting credit when I've done something well.", category: 'achievement' },
+  { text: 'Knowing my peers see me as successful keeps me motivated.', category: 'achievement' },
 
-  // ── Empathy (10 questions) ──
-  { text: 'I naturally sense when someone needs emotional support.', category: 'empathy' },
-  { text: 'I take active steps to help others without expecting anything in return.', category: 'empathy' },
-  { text: 'Making sure others feel cared for is a priority in my relationships.', category: 'empathy' },
-  { text: 'I often put the needs of others before my own.', category: 'empathy' },
-  { text: 'My happiness is closely linked to the well-being of the people I care about.', category: 'empathy' },
-  { text: 'I am often approached by people who seek comfort or advice.', category: 'empathy' },
-  { text: 'Helping others makes me feel valued and fulfilled.', category: 'empathy' },
-  { text: 'Protecting those I care about is just as important as standing up for myself.', category: 'empathy' },
-  { text: 'I prefer to listen and understand all viewpoints before expressing my own.', category: 'empathy' },
-  { text: 'I believe maintaining a relationship is more important than winning an argument.', category: 'empathy' },
+  // ── D. Creativity & Individuality (Q16–20) ──
+  { text: 'My emotions often fuel my creativity.', category: 'creativity' },
+  { text: 'I like my work to reflect who I really am.', category: 'creativity' },
+  { text: "I feel most like myself when I'm making something new.", category: 'creativity' },
+  { text: 'I like chasing new experiences to keep life interesting.', category: 'creativity' },
+  { text: 'I get bored with "the way things are" pretty fast and start looking for a better way.', category: 'creativity' },
 
-  // ── Social Skills (17 questions) ──
-  { text: 'I am often the person who others rely on to find and fix mistakes.', category: 'social-skills' },
-  { text: 'I find it easy to build and maintain close, personal relationships.', category: 'social-skills' },
-  { text: 'I am comfortable expressing affection and care towards others.', category: 'social-skills' },
-  { text: 'I take charge of situations and am confident in making decisions.', category: 'social-skills' },
-  { text: 'I am assertive in expressing my opinions and taking a stand.', category: 'social-skills' },
-  { text: 'I am not afraid of confrontation and will face conflicts head-on.', category: 'social-skills' },
-  { text: 'I naturally take on leadership roles in group settings.', category: 'social-skills' },
-  { text: 'Injustice or unfairness prompts me to action; I must speak up.', category: 'social-skills' },
-  { text: 'I respect strength in others and am drawn to people who are also assertive.', category: 'social-skills' },
-  { text: 'I am comfortable with power and using it to effect change.', category: 'social-skills' },
-  { text: 'I strive to maintain harmony in my relationships and environment.', category: 'social-skills' },
-  { text: 'I often see multiple sides of an issue and try to mediate disagreements.', category: 'social-skills' },
-  { text: 'Peaceful resolutions are more important to me than winning an argument.', category: 'social-skills' },
-  { text: 'I am often the peacemaker in my group of friends or at work.', category: 'social-skills' },
-  { text: 'I am willing to compromise my own preferences for the sake of group harmony.', category: 'social-skills' },
-  { text: 'It\'s important for me that conflicts are resolved amicably and without resentment.', category: 'social-skills' },
-  { text: 'I approach disagreements with the goal of finding a solution that satisfies everyone.', category: 'social-skills' },
+  // ── E. Optimism & Freedom (Q21–23) ──
+  { text: 'I tend to stay optimistic, even when things get hard.', category: 'optimism' },
+  { text: 'I do my best work when I have the freedom to choose how I work.', category: 'optimism' },
+  { text: "I'd rather keep my options open than lock myself into one plan.", category: 'optimism' },
+
+  // ── F. Assertiveness & Leadership (Q24–28) ──
+  { text: "I'm comfortable taking charge and making the call.", category: 'assertiveness' },
+  { text: 'I have no problem speaking my mind and standing my ground.', category: 'assertiveness' },
+  { text: "I don't shy away from confrontation — I'd rather deal with it head-on.", category: 'assertiveness' },
+  { text: "I tend to end up leading, even in groups where I didn't plan to.", category: 'assertiveness' },
+  { text: "I'm comfortable holding power and using it to get things done.", category: 'assertiveness' },
+
+  // ── G. Harmony & Peacekeeping (Q29–35) ──
+  { text: 'Keeping things peaceful around me matters a lot to me.', category: 'harmony' },
+  { text: 'I usually see both sides of an argument and try to help people meet in the middle.', category: 'harmony' },
+  { text: "I'd rather things end peacefully than \"win\" an argument.", category: 'harmony' },
+  { text: "I'm usually the one trying to smooth things over among my friends or coworkers.", category: 'harmony' },
+  { text: "It's hard for me to make a decision if it might cause conflict.", category: 'harmony' },
+  { text: 'I sometimes brush off my own needs just to keep the peace.', category: 'harmony' },
+  { text: "I'd rather keep the relationship intact than win the argument.", category: 'harmony' },
 ];
 
-// Export for tests / Node
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { EQ_CATEGORIES, EQ_OPTIONS, EQ_QUESTIONS };
+  module.exports = { EQ_CATEGORIES: EQ_CATEGORIES, EQ_OPTIONS: EQ_OPTIONS, EQ_QUESTIONS: EQ_QUESTIONS };
 }
