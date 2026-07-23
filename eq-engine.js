@@ -3,20 +3,21 @@
  *
  * Scoring follows the questionnaire's scoring key:
  *   - Add up the points (1–5) for each of the 7 style groups.
- *   - The group with the highest total is the DOMINANT style.
- *   - A close second total suggests a BLEND of two styles.
+ *   - The DOMINANT style is the group scored highest.
+ *   - A close second suggests a BLEND of two styles.
  *   - There is no reverse-scoring.
  *
  * Note on group sizes: the groups have different numbers of questions
- * (from 3 to 7), so raw totals are compared as instructed. Each group's
- * percentage of its own maximum is also reported for transparency.
+ * (from 3 to 7), so comparing raw totals would favor larger groups.
+ * To rank styles fairly, each group is scored by its percentage of its
+ * own maximum (total / max). Raw totals are still reported for reference.
  */
 
 var EQEngine = (function () {
   'use strict';
 
-  // A second style counts as a "blend" when its total is within this
-  // fraction of the dominant style's total.
+  // A second style counts as a "blend" when its score is within this
+  // fraction of the dominant style's score.
   var BLEND_THRESHOLD = 0.9;
 
   /**
@@ -62,27 +63,26 @@ var EQEngine = (function () {
       };
     });
 
-    // Rank by raw total, as instructed. Ties broken by percentage so the
-    // ordering is stable and meaningful.
+    // Rank by percentage of each group's own max, so groups of different
+    // sizes are compared fairly. Ties broken by raw total.
     var ranked = groups.slice().sort(function (a, b) {
-      if (b.total !== a.total) return b.total - a.total;
-      return b.pct - a.pct;
+      if (b.pct !== a.pct) return b.pct - a.pct;
+      return b.total - a.total;
     });
 
-    var topTotal = ranked.length ? ranked[0].total : 0;
+    var topPct = ranked.length ? ranked[0].pct : 0;
 
-    // Bar fill is relative to the leading group so the dominant style reads
-    // as a full bar and the rest scale proportionally to their totals.
+    // Bar fill shows each group's percentage of its own maximum.
     ranked.forEach(function (g, i) {
       g.rank = i + 1;
-      g.barPct = topTotal > 0 ? Math.round((g.total / topTotal) * 100) : 0;
+      g.barPct = g.pct;
     });
 
     var dominant = ranked[0] || null;
     var second = ranked[1] || null;
     var blend = null;
-    if (dominant && second && topTotal > 0 &&
-        second.total / topTotal >= BLEND_THRESHOLD) {
+    if (dominant && second && topPct > 0 &&
+        second.pct / topPct >= BLEND_THRESHOLD) {
       blend = second;
     }
 

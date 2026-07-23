@@ -136,7 +136,7 @@
         '<div class="category-card' + (isDominant ? ' dominant' : '') + '" style="animation-delay:' + (i * .08) + 's">' +
           '<div class="cat-header">' +
             '<span class="cat-name">' + g.icon + ' ' + g.name + '</span>' +
-            '<span class="cat-score" style="color:' + g.color + '">' + g.total + '<small>/' + g.max + '</small></span>' +
+            '<span class="cat-score" style="color:' + g.color + '">' + g.pct + '%<small>' + g.total + '/' + g.max + ' pts</small></span>' +
           '</div>' +
           '<div class="cat-bar">' +
             '<div class="cat-bar-fill" style="width:0%;background:' + g.color + '" data-target="' + g.barPct + '"></div>' +

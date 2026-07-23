@@ -419,6 +419,12 @@ body {
   border-color: var(--primary);
   box-shadow: 0 0 0 1px var(--primary);
 }
+.category-card .cat-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
 .cat-score small {
   font-size: .7rem;
   font-weight: 500;

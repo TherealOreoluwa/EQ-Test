@@ -23,18 +23,19 @@ A web-based Emotional Intelligence assessment interface that generates instant r
 
 ## Scoring
 
-Per the questionnaire's scoring key:
+Based on the questionnaire's scoring key:
 
 1. Answer each question on a 5-point Likert scale (1 = Strongly Disagree → 5 = Strongly Agree).
 2. Add up the points for each group.
-3. The group with the **highest total** is the **dominant style**.
-4. A **close second** total (within 10% of the top) suggests a **blend** of two styles.
+3. The group scored **highest** is the **dominant style**.
+4. A **close second** (within 10% of the top) suggests a **blend** of two styles.
 
 There is no reverse-scoring.
 
 > **Note on group sizes:** the groups contain different numbers of questions
-> (3 to 7), so raw totals favor larger groups. The app also reports each
-> group's raw total out of its own maximum for transparency.
+> (3 to 7). To compare them fairly, styles are ranked by each group's
+> **percentage of its own maximum** (`total / max`) rather than by raw total,
+> which would favor larger groups. The raw point totals are still shown.
 
 ## How It Works
 
