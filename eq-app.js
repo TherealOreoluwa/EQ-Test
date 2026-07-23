@@ -29,10 +29,10 @@
     progressFill: document.getElementById('progressFill'),
     questionText: document.getElementById('questionText'),
     optionsContainer: document.getElementById('optionsContainer'),
-    overallScore: document.getElementById('overallScore'),
-    scoreArc: document.getElementById('scoreArc'),
-    scoreLabel: document.getElementById('scoreLabel'),
-    scoreDescription: document.getElementById('scoreDescription'),
+    dominantIcon: document.getElementById('dominantIcon'),
+    dominantName: document.getElementById('dominantName'),
+    dominantDescription: document.getElementById('dominantDescription'),
+    blendNote: document.getElementById('blendNote'),
     categoryResults: document.getElementById('categoryResults'),
     insightsArea: document.getElementById('insightsArea'),
   };
@@ -110,27 +110,37 @@
   // ── render results ─────────────────────────────────────────────────
   function renderResults() {
     var results = EQEngine.calculateResults(answers, questions, categories);
+    var dom = results.dominant;
 
-    // Animate overall score
-    animateScore(results.overall);
+    // Dominant style hero
+    if (dom) {
+      els.dominantIcon.textContent = dom.icon;
+      els.dominantName.textContent = dom.name;
+      els.dominantName.style.color = dom.color;
+      els.dominantDescription.textContent = dom.description;
+    }
 
-    // Score label
-    els.scoreLabel.textContent = results.overallLabel.label;
-    els.scoreDescription.textContent = results.overallLabel.desc;
+    if (results.blend) {
+      els.blendNote.textContent =
+        'You also show a strong blend of ' + results.blend.icon + ' ' + results.blend.name + '.';
+      els.blendNote.style.display = '';
+    } else {
+      els.blendNote.style.display = 'none';
+    }
 
-    // Category cards
+    // Style breakdown cards (ranked by total)
     var cardsHtml = '';
-    results.categories.forEach(function (cat, i) {
+    results.groups.forEach(function (g, i) {
+      var isDominant = dom && g.id === dom.id;
       cardsHtml +=
-        '<div class="category-card" style="animation-delay:' + (i * .1) + 's">' +
+        '<div class="category-card' + (isDominant ? ' dominant' : '') + '" style="animation-delay:' + (i * .08) + 's">' +
           '<div class="cat-header">' +
-            '<span class="cat-name">' + cat.icon + ' ' + cat.name + '</span>' +
-            '<span class="cat-score" style="color:' + cat.color + '">' + cat.score + '%</span>' +
+            '<span class="cat-name">' + g.icon + ' ' + g.name + '</span>' +
+            '<span class="cat-score" style="color:' + g.color + '">' + g.total + '<small>/' + g.max + '</small></span>' +
           '</div>' +
           '<div class="cat-bar">' +
-            '<div class="cat-bar-fill" style="width:0%;background:' + cat.color + '" data-target="' + cat.score + '"></div>' +
+            '<div class="cat-bar-fill" style="width:0%;background:' + g.color + '" data-target="' + g.barPct + '"></div>' +
           '</div>' +
-          '<p class="cat-desc">' + cat.label.label + ' — ' + cat.description + '</p>' +
         '</div>';
     });
     els.categoryResults.innerHTML = cardsHtml;
@@ -144,7 +154,7 @@
     }, 200);
 
     // Insights
-    var insightsHtml = '<h3>Key Insights</h3>';
+    var insightsHtml = '<h3>What This Means</h3>';
     results.insights.forEach(function (ins, i) {
       insightsHtml +=
         '<div class="insight-item" style="animation-delay:' + (i * .12) + 's">' +
@@ -156,26 +166,6 @@
         '</div>';
     });
     els.insightsArea.innerHTML = insightsHtml;
-  }
-
-  function animateScore(target) {
-    var duration = 1200;
-    var start = null;
-    var circumference = 553; // 2 * π * 88
-
-    function step(timestamp) {
-      if (!start) start = timestamp;
-      var progress = Math.min((timestamp - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-      var current = Math.round(eased * target);
-
-      els.overallScore.textContent = current;
-      var offset = circumference - (eased * target / 100) * circumference;
-      els.scoreArc.style.strokeDashoffset = offset;
-
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
   }
 
   // ── events ─────────────────────────────────────────────────────────
