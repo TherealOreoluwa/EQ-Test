@@ -26,16 +26,20 @@ A web-based Emotional Intelligence assessment interface that generates instant r
 Based on the questionnaire's scoring key:
 
 1. Answer each question on a 5-point Likert scale (1 = Strongly Disagree → 5 = Strongly Agree).
-2. Add up the points for each group.
-3. The group scored **highest** is the **dominant style**.
-4. A **close second** (within 10% of the top) suggests a **blend** of two styles.
+2. Compute each group's **average** answer, and your **overall average** across all questions.
+3. Each group's **lean** = its average − your overall average (how far above/below your personal baseline).
+4. The group with the highest lean is your **dominant style**; a close second suggests a **blend**.
+5. If your answers are too uniform to show a real preference, no single style is named (a **balanced profile**).
 
 There is no reverse-scoring.
 
-> **Note on group sizes:** the groups contain different numbers of questions
-> (3 to 7). To compare them fairly, styles are ranked by each group's
-> **percentage of its own maximum** (`total / max`) rather than by raw total,
-> which would favor larger groups. The raw point totals are still shown.
+> **Why relative (lean) scoring?** Most items are positively worded, so people
+> tend to agree with almost everything. Ranking by raw totals then clusters all
+> styles together and the largest group (Harmony, 7 questions) always wins on a
+> tie-break. Centering each group on the respondent's own average removes that
+> "agree with everything" bias, lets small groups win, and makes the result
+> change meaningfully as answers change. Each group's percentage of its own
+> maximum (`total / max`) is still shown for reference.
 
 ## How It Works
 

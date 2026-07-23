@@ -33,6 +33,7 @@
     dominantName: document.getElementById('dominantName'),
     dominantDescription: document.getElementById('dominantDescription'),
     blendNote: document.getElementById('blendNote'),
+    dominantEyebrow: document.getElementById('dominantEyebrow'),
     categoryResults: document.getElementById('categoryResults'),
     insightsArea: document.getElementById('insightsArea'),
   };
@@ -112,19 +113,29 @@
     var results = EQEngine.calculateResults(answers, questions, categories);
     var dom = results.dominant;
 
-    // Dominant style hero
     if (dom) {
+      // Dominant style hero
+      els.dominantEyebrow.textContent = 'Your Dominant Style';
       els.dominantIcon.textContent = dom.icon;
       els.dominantName.textContent = dom.name;
       els.dominantName.style.color = dom.color;
       els.dominantDescription.textContent = dom.description;
-    }
 
-    if (results.blend) {
-      els.blendNote.textContent =
-        'You also show a strong blend of ' + results.blend.icon + ' ' + results.blend.name + '.';
-      els.blendNote.style.display = '';
+      if (results.blend) {
+        els.blendNote.textContent =
+          'You also show a strong blend of ' + results.blend.icon + ' ' + results.blend.name + '.';
+        els.blendNote.style.display = '';
+      } else {
+        els.blendNote.style.display = 'none';
+      }
     } else {
+      // Balanced profile — no single style stands out
+      els.dominantEyebrow.textContent = 'Your Result';
+      els.dominantIcon.textContent = '⚖️';
+      els.dominantName.textContent = 'A balanced profile';
+      els.dominantName.style.color = '';
+      els.dominantDescription.textContent =
+        'You rated the styles fairly evenly, so no single one stands out. The breakdown below still shows where you leaned most.';
       els.blendNote.style.display = 'none';
     }
 
